@@ -8,19 +8,19 @@
 <title>JOO - الثانوية</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#101827;color:#fff}
-header{background:#17243a;padding:22px 12px;text-align:center;border-bottom:2px solid #36d6bd}
+body{margin:0;font-family:Arial,sans-serif;background:#101827;color:white}
+header{background:#17243a;padding:24px;text-align:center;border-bottom:2px solid #36d6bd}
 header h1{color:#36d6bd;margin:0 0 8px}
-header p{color:#cbd5e1;margin:0}
+header p{color:#cbd5e1}
 nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#17243a;position:sticky;top:0;z-index:5}
-nav button{white-space:nowrap;background:#263750;color:white}
 button{background:#36d6bd;color:#102033;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+nav button{background:#263750;color:white;white-space:nowrap}
 button:hover{opacity:.85}
 main{max-width:900px;margin:20px auto;padding:12px}
 .card{background:#1d2c43;padding:20px;margin:15px 0;border-radius:15px;border:1px solid #30435e}
-h2{color:#36d6bd;margin-top:0}
+h2{color:#36d6bd}
 select,input,textarea{display:block;width:100%;max-width:500px;padding:13px;margin:10px 0;border:1px solid #40536d;border-radius:9px;background:#101827;color:white;font-size:16px}
-textarea{min-height:110px;resize:vertical}
+textarea{min-height:110px}
 .page{display:none}
 .page.active{display:block}
 .note{color:#cbd5e1;line-height:1.8}
@@ -99,16 +99,16 @@ footer{text-align:center;padding:25px;color:#aaa}
 <section id="exams" class="page">
 <div class="card">
 <h2>📝 الامتحانات الشاملة</h2>
-<p class="note">سيضم هذا القسم امتحانات متنوعة وفق المنهج والصف الدراسي، مع تصحيح الإجابات وإظهار الدرجة بعد انتهاء الامتحان.</p>
+<p class="note">امتحانات متنوعة وفق المنهج والصف الدراسي، مع تصحيح الإجابات وإظهار الدرجة بعد انتهاء الامتحان.</p>
 <div class="tile">عدد أسئلة الجولة المستهدف: 35 سؤالًا.</div>
-<p class="note">سيتم تفعيل الامتحانات بعد إضافة بنك الأسئلة المعتمد لكل مادة وصف.</p>
+<p class="note">سيتم إضافة بنك الأسئلة المطابق للمنهج لكل مادة وصف.</p>
 </div>
 </section>
 
 <section id="ai" class="page">
 <div class="card">
 <h2>🤖 الأستاذ الذكي AI</h2>
-<p class="note">مساعد تعليمي يهدف إلى شرح الدروس وتبسيط المعلومات وحل الأسئلة خطوة بخطوة.</p>
+<p class="note">مساعد تعليمي لشرح الدروس وتبسيط المعلومات وحل الأسئلة خطوة بخطوة.</p>
 <textarea id="aiQuestion" placeholder="اكتب سؤالك هنا..."></textarea>
 <button onclick="askAI()">إرسال السؤال</button>
 <p id="aiMessage" class="note">المساعد الذكي يحتاج إلى ربط آمن بخدمة الذكاء الاصطناعي قبل تشغيله.</p>
@@ -118,8 +118,8 @@ footer{text-align:center;padding:25px;color:#aaa}
 <section id="ministry" class="page">
 <div class="card">
 <h2>📋 التقييمات والأداءات</h2>
-<p class="note">قسم مخصص للتقييمات الأسبوعية والواجبات والأداءات الصفية والواجبات المنزلية المرتبطة بالمنهج.</p>
-<p class="note">سيتم إضافة المحتوى بعد تنظيمه حسب الصف والمادة والترم.</p>
+<p class="note">قسم مخصص للتقييمات الأسبوعية والواجبات والأداءات الصفية والمنزلية المرتبطة بالمنهج.</p>
+<p class="note">سيتم إضافة المحتوى حسب الصف والمادة والترم.</p>
 </div>
 </section>
 
@@ -189,7 +189,7 @@ function sendSuggestion(){
  suggestions.push({name:name,suggestion:suggestion,date:new Date().toLocaleString('ar-EG')});
  localStorage.setItem('joo_suggestions',JSON.stringify(suggestions));
 
- message.textContent='تم حفظ الاقتراح على هذا الجهاز. شكرًا لمساعدتنا في التطوير!';
+ message.textContent='تم حفظ الاقتراح على هذا الجهاز فقط. شكرًا لمساعدتنا في التطوير!';
  document.getElementById('suggestion').value='';
 }
 </script>
