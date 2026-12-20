@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,58 +8,191 @@
 <title>JOO - الثانوية</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#101827;color:white}
-header{background:#17243a;padding:25px;text-align:center}
-header h1{color:#36d6bd;margin:0}
-header p{color:#cbd5e1}
-main{max-width:850px;margin:25px auto;padding:15px}
-.card{background:#1d2c43;padding:20px;margin:15px 0;border-radius:15px}
-h2{color:#36d6bd}
-button{background:#36d6bd;color:#102033;border:0;padding:12px 20px;border-radius:9px;font-weight:bold}
-select,input{padding:12px;border-radius:8px;border:0;margin:7px;width:90%;max-width:400px}
+body{margin:0;font-family:Arial,sans-serif;background:#101827;color:#fff}
+header{background:#17243a;padding:22px 12px;text-align:center;border-bottom:2px solid #36d6bd}
+header h1{color:#36d6bd;margin:0 0 8px}
+header p{color:#cbd5e1;margin:0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#17243a;position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;background:#263750;color:white}
+button{background:#36d6bd;color:#102033;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+main{max-width:900px;margin:20px auto;padding:12px}
+.card{background:#1d2c43;padding:20px;margin:15px 0;border-radius:15px;border:1px solid #30435e}
+h2{color:#36d6bd;margin-top:0}
+select,input,textarea{display:block;width:100%;max-width:500px;padding:13px;margin:10px 0;border:1px solid #40536d;border-radius:9px;background:#101827;color:white;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+.page{display:none}
+.page.active{display:block}
+.note{color:#cbd5e1;line-height:1.8}
+.tile{background:#263750;padding:15px;border-radius:10px;margin:10px 0}
 footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 <body>
+
 <header>
 <h1>JOO - الثانوية</h1>
 <p>طريقك للتفوق يبدأ من هنا</p>
 </header>
+
+<nav>
+<button onclick="showPage('home')">الرئيسية</button>
+<button onclick="showPage('practice')">التدريبات</button>
+<button onclick="showPage('exams')">الامتحانات</button>
+<button onclick="showPage('ai')">الأستاذ الذكي</button>
+<button onclick="showPage('ministry')">التقييمات</button>
+<button onclick="showPage('suggest')">الاقتراحات</button>
+</nav>
+
 <main>
+
+<section id="home" class="page active">
 <div class="card">
-<h2>مرحبًا بك في منصتك التعليمية</h2>
-<p>منصة تعليمية مجانية لطلاب الثانوية العامة والبكالوريا.</p>
+<h2>مرحبًا بك في JOO - الثانوية 🎓</h2>
+<p class="note">منصة تعليمية مجانية لمساعدة طلاب الصفوف الثانوية الثلاثة على المذاكرة والتدريب والاستعداد للامتحانات.</p>
 </div>
 <div class="card">
 <h2>ابدأ رحلتك التعليمية</h2>
+<p class="note">اختر القسم الذي تريد استخدامه من القائمة بالأعلى.</p>
+<div class="tile">📚 تدريبات حسب الصف والمادة والترم.</div>
+<div class="tile">📝 امتحانات شاملة وتقييم لمستواك.</div>
+<div class="tile">🤖 مساعد ذكي لشرح الدروس والإجابة عن الأسئلة.</div>
+</div>
+</section>
+
+<section id="practice" class="page">
+<div class="card">
+<h2>📚 قسم التدريبات</h2>
+<p class="note">حدد بياناتك التعليمية أولًا.</p>
+<label>الصف الدراسي</label>
 <select id="grade">
-<option>اختر الصف الدراسي</option>
+<option value="">اختر الصف الدراسي</option>
 <option>الصف الأول الثانوي</option>
 <option>الصف الثاني الثانوي</option>
 <option>الصف الثالث الثانوي</option>
 </select>
-<br>
+<label>الفصل الدراسي</label>
+<select id="term">
+<option value="">اختر الفصل الدراسي</option>
+<option>الفصل الدراسي الأول</option>
+<option>الفصل الدراسي الثاني</option>
+</select>
+<label>المادة</label>
 <select id="subject">
-<option>اختر المادة</option>
+<option value="">اختر المادة</option>
 <option>اللغة العربية</option>
 <option>اللغة الإنجليزية</option>
 <option>الرياضيات</option>
 <option>الفيزياء</option>
 <option>الكيمياء</option>
+<option>الأحياء</option>
 <option>التاريخ</option>
+<option>الجغرافيا</option>
+<option>الفلسفة والمنطق</option>
+<option>العلوم المتكاملة</option>
 </select>
-<br>
-<button onclick="alert('سيتم إضافة التدريبات قريبًا!')">ابدأ التدريب</button>
+<button onclick="startPractice()">ابدأ التدريب</button>
+<p id="practiceMessage" class="note"></p>
 </div>
+</section>
+
+<section id="exams" class="page">
 <div class="card">
-<h2>الأستاذ الذكي AI</h2>
-<p>قريبًا: مساعد ذكي يشرح الدروس ويجيب عن أسئلتك.</p>
+<h2>📝 الامتحانات الشاملة</h2>
+<p class="note">سيضم هذا القسم امتحانات متنوعة وفق المنهج والصف الدراسي، مع تصحيح الإجابات وإظهار الدرجة بعد انتهاء الامتحان.</p>
+<div class="tile">عدد أسئلة الجولة المستهدف: 35 سؤالًا.</div>
+<p class="note">سيتم تفعيل الامتحانات بعد إضافة بنك الأسئلة المعتمد لكل مادة وصف.</p>
 </div>
+</section>
+
+<section id="ai" class="page">
 <div class="card">
-<h2>الامتحانات والتقييمات</h2>
-<p>تدريبات وامتحانات شاملة وفق المنهج الدراسي.</p>
+<h2>🤖 الأستاذ الذكي AI</h2>
+<p class="note">مساعد تعليمي يهدف إلى شرح الدروس وتبسيط المعلومات وحل الأسئلة خطوة بخطوة.</p>
+<textarea id="aiQuestion" placeholder="اكتب سؤالك هنا..."></textarea>
+<button onclick="askAI()">إرسال السؤال</button>
+<p id="aiMessage" class="note">المساعد الذكي يحتاج إلى ربط آمن بخدمة الذكاء الاصطناعي قبل تشغيله.</p>
 </div>
+</section>
+
+<section id="ministry" class="page">
+<div class="card">
+<h2>📋 التقييمات والأداءات</h2>
+<p class="note">قسم مخصص للتقييمات الأسبوعية والواجبات والأداءات الصفية والواجبات المنزلية المرتبطة بالمنهج.</p>
+<p class="note">سيتم إضافة المحتوى بعد تنظيمه حسب الصف والمادة والترم.</p>
+</div>
+</section>
+
+<section id="suggest" class="page">
+<div class="card">
+<h2>💡 اقترح علينا</h2>
+<p class="note">اكتب اقتراحك لتطوير المنصة.</p>
+<input id="studentName" placeholder="اسمك (اختياري)">
+<textarea id="suggestion" placeholder="اكتب اقتراحك هنا..."></textarea>
+<button onclick="sendSuggestion()">إرسال الاقتراح</button>
+<p id="suggestMessage" class="note"></p>
+</div>
+</section>
+
 </main>
-<footer>إعداد / يوسف جرجس عبدالمسيح</footer>
+
+<footer>
+إعداد / يوسف جرجس عبدالمسيح
+<br>
+JOO - الثانوية © 2026
+</footer>
+
+<script>
+function showPage(pageId){
+ document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+ document.getElementById(pageId).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function startPractice(){
+ const grade=document.getElementById('grade').value;
+ const term=document.getElementById('term').value;
+ const subject=document.getElementById('subject').value;
+ const message=document.getElementById('practiceMessage');
+
+ if(!grade || !term || !subject){
+  message.textContent='من فضلك اختر الصف والترم والمادة أولًا.';
+  return;
+ }
+
+ message.textContent='تم اختيار: '+grade+' - '+term+' - '+subject+'. سيتم إضافة بنك الأسئلة المطابق للمنهج لهذا الاختيار.';
+}
+
+function askAI(){
+ const question=document.getElementById('aiQuestion').value.trim();
+ const message=document.getElementById('aiMessage');
+
+ if(!question){
+  message.textContent='اكتب سؤالك أولًا.';
+  return;
+ }
+
+ message.textContent='تم تسجيل سؤالك في هذه الصفحة، لكن المساعد الذكي لم يتم ربطه بالخادم بعد.';
+}
+
+function sendSuggestion(){
+ const name=document.getElementById('studentName').value.trim();
+ const suggestion=document.getElementById('suggestion').value.trim();
+ const message=document.getElementById('suggestMessage');
+
+ if(!suggestion){
+  message.textContent='اكتب اقتراحك أولًا.';
+  return;
+ }
+
+ const suggestions=JSON.parse(localStorage.getItem('joo_suggestions')||'[]');
+ suggestions.push({name:name,suggestion:suggestion,date:new Date().toLocaleString('ar-EG')});
+ localStorage.setItem('joo_suggestions',JSON.stringify(suggestions));
+
+ message.textContent='تم حفظ الاقتراح على هذا الجهاز. شكرًا لمساعدتنا في التطوير!';
+ document.getElementById('suggestion').value='';
+}
+</script>
+
 </body>
 </html>
