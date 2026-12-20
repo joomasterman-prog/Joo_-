@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,24 +7,28 @@
 <title>JOO - الثانوية</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#101827;color:white}
-header{background:#17243a;padding:24px;text-align:center;border-bottom:2px solid #36d6bd}
-header h1{color:#36d6bd;margin:0 0 8px}
-header p{color:#cbd5e1}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#17243a;position:sticky;top:0;z-index:5}
-button{background:#36d6bd;color:#102033;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
-nav button{background:#263750;color:white;white-space:nowrap}
-button:hover{opacity:.85}
-main{max-width:900px;margin:20px auto;padding:12px}
-.card{background:#1d2c43;padding:20px;margin:15px 0;border-radius:15px;border:1px solid #30435e}
-h2{color:#36d6bd}
-select,input,textarea{display:block;width:100%;max-width:500px;padding:13px;margin:10px 0;border:1px solid #40536d;border-radius:9px;background:#101827;color:white;font-size:16px}
-textarea{min-height:110px}
-.page{display:none}
-.page.active{display:block}
-.note{color:#cbd5e1;line-height:1.8}
-.tile{background:#263750;padding:15px;border-radius:10px;margin:10px 0}
-footer{text-align:center;padding:25px;color:#aaa}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{background:#17243a;padding:22px;text-align:center;border-bottom:2px solid #2878d0}
+header h1{margin:0;color:#55b5ff}
+header p{margin:8px 0 0;color:#cbd5e1}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;background:#1c2b42;position:sticky;top:0;z-index:5}
+button,select,input,textarea{font-family:inherit}
+nav button,.btn{background:#2476c8;color:white;border:0;padding:11px 16px;border-radius:9px;cursor:pointer}
+nav button:hover,.btn:hover{background:#3996ed}
+main{max-width:1000px;margin:auto;padding:18px}
+section{display:none;background:#17243a;padding:20px;border-radius:14px;margin:15px 0}
+section.active{display:block}
+h2{color:#55b5ff}
+.card{background:#22344e;padding:16px;border-radius:12px;margin:12px 0}
+select,input,textarea{width:100%;padding:12px;margin:8px 0;background:#101827;color:white;border:1px solid #49617e;border-radius:8px}
+.option{display:block;width:100%;text-align:right;background:#30445f;color:white;border:1px solid #58708d;padding:13px;margin:8px 0;border-radius:8px;cursor:pointer}
+.option:hover{background:#385b80}
+.option.selected{border:2px solid #55b5ff;background:#174d78}
+.option.correct{background:#176b43}
+.option.wrong{background:#8b2929}
+.small{color:#b9c9dc;font-size:14px}
+#feedback{padding:12px;border-radius:8px;margin-top:10px}
+footer{text-align:center;color:#aebed0;padding:25px}
 </style>
 </head>
 <body>
@@ -37,49 +40,44 @@ footer{text-align:center;padding:25px;color:#aaa}
 
 <nav>
 <button onclick="showPage('home')">الرئيسية</button>
-<button onclick="showPage('practice')">التدريبات</button>
+<button onclick="showPage('training')">التدريبات</button>
 <button onclick="showPage('exams')">الامتحانات</button>
+<button onclick="showPage('ministry')">تقييمات الوزارة</button>
 <button onclick="showPage('ai')">الأستاذ الذكي</button>
-<button onclick="showPage('ministry')">التقييمات</button>
-<button onclick="showPage('suggest')">الاقتراحات</button>
+<button onclick="showPage('suggestions')">الاقتراحات</button>
 </nav>
 
 <main>
 
-<section id="home" class="page active">
+<section id="home" class="active">
+<h2>أهلاً بك في JOO - الثانوية</h2>
 <div class="card">
-<h2>مرحبًا بك في JOO - الثانوية 🎓</h2>
-<p class="note">منصة تعليمية مجانية لمساعدة طلاب الصفوف الثانوية الثلاثة على المذاكرة والتدريب والاستعداد للامتحانات.</p>
+<h3>ابدأ رحلتك نحو التفوق</h3>
+<p>منصة تعليمية مجانية لطلاب المرحلة الثانوية.</p>
+<button class="btn" onclick="showPage('training')">ابدأ التدريبات</button>
 </div>
 <div class="card">
-<h2>ابدأ رحلتك التعليمية</h2>
-<p class="note">اختر القسم الذي تريد استخدامه من القائمة بالأعلى.</p>
-<div class="tile">📚 تدريبات حسب الصف والمادة والترم.</div>
-<div class="tile">📝 امتحانات شاملة وتقييم لمستواك.</div>
-<div class="tile">🤖 مساعد ذكي لشرح الدروس والإجابة عن الأسئلة.</div>
+<h3>ماذا تقدم المنصة؟</h3>
+<p>تدريبات - امتحانات - تقييمات الوزارة - مساعد ذكي - متابعة مستواك.</p>
 </div>
 </section>
 
-<section id="practice" class="page">
-<div class="card">
+<section id="training">
 <h2>📚 قسم التدريبات</h2>
-<p class="note">حدد بياناتك التعليمية أولًا.</p>
+<p>حدد بياناتك التعليمية أولاً.</p>
 <label>الصف الدراسي</label>
 <select id="grade">
-<option value="">اختر الصف الدراسي</option>
-<option>الصف الأول الثانوي</option>
-<option>الصف الثاني الثانوي</option>
-<option>الصف الثالث الثانوي</option>
+<option value="الأول الثانوي">الصف الأول الثانوي</option>
+<option value="الثاني الثانوي">الصف الثاني الثانوي</option>
+<option value="الثالث الثانوي">الصف الثالث الثانوي</option>
 </select>
 <label>الفصل الدراسي</label>
 <select id="term">
-<option value="">اختر الفصل الدراسي</option>
 <option>الفصل الدراسي الأول</option>
 <option>الفصل الدراسي الثاني</option>
 </select>
 <label>المادة</label>
 <select id="subject">
-<option value="">اختر المادة</option>
 <option>اللغة العربية</option>
 <option>اللغة الإنجليزية</option>
 <option>الرياضيات</option>
@@ -90,109 +88,229 @@ footer{text-align:center;padding:25px;color:#aaa}
 <option>الجغرافيا</option>
 <option>الفلسفة والمنطق</option>
 <option>العلوم المتكاملة</option>
+<option>اللغة الأجنبية الثانية</option>
 </select>
-<button onclick="startPractice()">ابدأ التدريب</button>
-<p id="practiceMessage" class="note"></p>
+<button class="btn" onclick="startTraining()">ابدأ جولة التدريب</button>
+<div id="quiz" class="card" style="display:none">
+<p id="roundInfo"></p>
+<p id="questionNumber"></p>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<div id="feedback"></div>
+<button class="btn" id="nextBtn" onclick="nextQuestion()" style="display:none">السؤال التالي</button>
+</div>
+<div id="result" class="card" style="display:none"></div>
+</section>
+
+<section id="exams">
+<h2>📝 الامتحانات</h2>
+<div class="card">
+<p>اختر الصف والمادة للاستعداد للامتحان.</p>
+<select id="examGrade">
+<option>الصف الأول الثانوي</option>
+<option>الصف الثاني الثانوي</option>
+<option>الصف الثالث الثانوي</option>
+</select>
+<select id="examSubject">
+<option>اللغة العربية</option>
+<option>اللغة الإنجليزية</option>
+<option>الرياضيات</option>
+<option>العلوم المتكاملة</option>
+<option>التاريخ</option>
+<option>الفيزياء</option>
+<option>الكيمياء</option>
+<option>الأحياء</option>
+</select>
+<p class="small">سيتم إضافة نماذج الامتحانات المطابقة للمنهج بعد تجهيز بنك الأسئلة.</p>
 </div>
 </section>
 
-<section id="exams" class="page">
+<section id="ministry">
+<h2>🏛️ تقييمات الوزارة</h2>
+<p>اختر بيانات التقييم الذي تبحث عنه.</p>
+<select id="minGrade">
+<option>الصف الأول الثانوي</option>
+<option>الصف الثاني الثانوي</option>
+<option>الصف الثالث الثانوي</option>
+</select>
+<select id="minSubject">
+<option>اللغة العربية</option>
+<option>اللغة الإنجليزية</option>
+<option>الرياضيات</option>
+<option>العلوم المتكاملة</option>
+<option>التاريخ</option>
+<option>الفيزياء</option>
+<option>الكيمياء</option>
+<option>الأحياء</option>
+</select>
+<select id="minType">
+<option>التقييمات الأسبوعية</option>
+<option>الأداءات الصفية</option>
+<option>الأداءات المنزلية</option>
+<option>التقييمات الشهرية</option>
+</select>
 <div class="card">
-<h2>📝 الامتحانات الشاملة</h2>
-<p class="note">امتحانات متنوعة وفق المنهج والصف الدراسي، مع تصحيح الإجابات وإظهار الدرجة بعد انتهاء الامتحان.</p>
-<div class="tile">عدد أسئلة الجولة المستهدف: 35 سؤالًا.</div>
-<p class="note">سيتم إضافة بنك الأسئلة المطابق للمنهج لكل مادة وصف.</p>
+<p>لم تتم إضافة ملفات رسمية لهذا الاختيار حتى الآن.</p>
+<p class="small">لن نعرض ملفات غير موثوقة على أنها تقييمات صادرة عن الوزارة.</p>
 </div>
 </section>
 
-<section id="ai" class="page">
+<section id="ai">
+<h2>🤖 الأستاذ الذكي</h2>
 <div class="card">
-<h2>🤖 الأستاذ الذكي AI</h2>
-<p class="note">مساعد تعليمي لشرح الدروس وتبسيط المعلومات وحل الأسئلة خطوة بخطوة.</p>
-<textarea id="aiQuestion" placeholder="اكتب سؤالك هنا..."></textarea>
-<button onclick="askAI()">إرسال السؤال</button>
-<p id="aiMessage" class="note">المساعد الذكي يحتاج إلى ربط آمن بخدمة الذكاء الاصطناعي قبل تشغيله.</p>
+<p>اكتب سؤالك الدراسي وسيتم تجهيز المساعد الذكي للشرح.</p>
+<textarea id="aiQuestion" rows="4" placeholder="اكتب سؤالك هنا..."></textarea>
+<button class="btn" onclick="askAI()">إرسال السؤال</button>
+<div id="aiAnswer"></div>
+<p class="small">المساعد الذكي يحتاج إلى ربط بخدمة ذكاء اصطناعي من خلال خادم آمن حتى يتمكن من الإجابة.</p>
 </div>
 </section>
 
-<section id="ministry" class="page">
-<div class="card">
-<h2>📋 التقييمات والأداءات</h2>
-<p class="note">قسم مخصص للتقييمات الأسبوعية والواجبات والأداءات الصفية والمنزلية المرتبطة بالمنهج.</p>
-<p class="note">سيتم إضافة المحتوى حسب الصف والمادة والترم.</p>
-</div>
-</section>
-
-<section id="suggest" class="page">
-<div class="card">
-<h2>💡 اقترح علينا</h2>
-<p class="note">اكتب اقتراحك لتطوير المنصة.</p>
-<input id="studentName" placeholder="اسمك (اختياري)">
-<textarea id="suggestion" placeholder="اكتب اقتراحك هنا..."></textarea>
-<button onclick="sendSuggestion()">إرسال الاقتراح</button>
-<p id="suggestMessage" class="note"></p>
-</div>
+<section id="suggestions">
+<h2>💡 الاقتراحات</h2>
+<p>اكتب اقتراحك لتطوير المنصة.</p>
+<input id="suggestName" placeholder="اسمك (اختياري)">
+<textarea id="suggestText" rows="4" placeholder="اكتب اقتراحك هنا"></textarea>
+<button class="btn" onclick="saveSuggestion()">إرسال الاقتراح</button>
+<div id="suggestMessage"></div>
 </section>
 
 </main>
 
 <footer>
 إعداد / يوسف جرجس عبدالمسيح
-<br>
-JOO - الثانوية © 2026
+<br>JOO - الثانوية © 2026
 </footer>
 
 <script>
-function showPage(pageId){
- document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
- document.getElementById(pageId).classList.add('active');
- window.scrollTo(0,0);
+function showPage(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
 }
 
-function startPractice(){
- const grade=document.getElementById('grade').value;
- const term=document.getElementById('term').value;
- const subject=document.getElementById('subject').value;
- const message=document.getElementById('practiceMessage');
+const questionBank=[
+{
+grade:"الأول الثانوي",
+term:"الفصل الدراسي الأول",
+subject:"اللغة العربية",
+q:"ما نوع التشبيه في جملة: الجندي كالأسد؟",
+a:["تشبيه بليغ","تشبيه مرسل","تشبيه مؤكد","استعارة"],
+correct:1,
+explain:"تشبيه مرسل؛ لوجود أداة التشبيه (الكاف)."
+},
+{
+grade:"الأول الثانوي",
+term:"الفصل الدراسي الأول",
+subject:"اللغة العربية",
+q:"ما جمع كلمة (كتاب)؟",
+a:["كاتب","كتابات","كتب","مكتبة"],
+correct:2,
+explain:"جمع كتاب هو كتب."
+},
+{
+grade:"الأول الثانوي",
+term:"الفصل الدراسي الأول",
+subject:"اللغة العربية",
+q:"ما نوع الفعل (يكتب)؟",
+a:["ماضٍ","مضارع","أمر","جامد"],
+correct:1,
+explain:"يكتب فعل مضارع."
+}
+];
 
- if(!grade || !term || !subject){
-  message.textContent='من فضلك اختر الصف والترم والمادة أولًا.';
-  return;
- }
+let questions=[],current=0,score=0,answered=false,round=1;
 
- message.textContent='تم اختيار: '+grade+' - '+term+' - '+subject+'. سيتم إضافة بنك الأسئلة المطابق للمنهج لهذا الاختيار.';
+function startTraining(){
+let grade=document.getElementById('grade').value;
+let term=document.getElementById('term').value;
+let subject=document.getElementById('subject').value;
+
+let available=questionBank.filter(q=>q.grade===grade&&q.term===term&&q.subject===subject);
+
+if(available.length===0){
+alert("لم تتم إضافة أسئلة لهذه المادة والصف حتى الآن.");
+return;
+}
+
+questions=[];
+for(let i=0;i<35;i++){
+questions.push(available[Math.floor(Math.random()*available.length)]);
+}
+
+current=0;
+score=0;
+answered=false;
+document.getElementById('result').style.display='none';
+document.getElementById('quiz').style.display='block';
+renderQuestion();
+}
+
+function renderQuestion(){
+answered=false;
+let q=questions[current];
+document.getElementById('roundInfo').textContent="الجولة رقم "+round;
+document.getElementById('questionNumber').textContent="السؤال "+(current+1)+" من 35";
+document.getElementById('question').textContent=q.q;
+document.getElementById('feedback').textContent="";
+document.getElementById('nextBtn').style.display='none';
+let answers=document.getElementById('answers');
+answers.innerHTML="";
+q.a.forEach((answer,index)=>{
+let btn=document.createElement('button');
+btn.className='option';
+btn.textContent=answer;
+btn.onclick=()=>chooseAnswer(index,btn);
+answers.appendChild(btn);
+});
+}
+
+function chooseAnswer(index,btn){
+if(answered)return;
+answered=true;
+let q=questions[current];
+let options=document.querySelectorAll('.option');
+options.forEach((b,i)=>{
+b.disabled=true;
+if(i===q.correct)b.classList.add('correct');
+});
+if(index===q.correct){
+score++;
+document.getElementById('feedback').textContent="إجابة صحيحة! "+q.explain;
+}else{
+btn.classList.add('wrong');
+document.getElementById('feedback').textContent="إجابة غير صحيحة. "+q.explain;
+}
+document.getElementById('nextBtn').style.display='inline-block';
+}
+
+function nextQuestion(){
+current++;
+if(current<35){
+renderQuestion();
+}else{
+document.getElementById('quiz').style.display='none';
+let result=document.getElementById('result');
+result.style.display='block';
+result.innerHTML="<h3>انتهت الجولة رقم "+round+"</h3><p>نتيجتك: "+score+" من 35</p><button class='btn' onclick='round++;startTraining()'>ابدأ الجولة التالية</button>";
+}
 }
 
 function askAI(){
- const question=document.getElementById('aiQuestion').value.trim();
- const message=document.getElementById('aiMessage');
-
- if(!question){
-  message.textContent='اكتب سؤالك أولًا.';
-  return;
- }
-
- message.textContent='تم تسجيل سؤالك في هذه الصفحة، لكن المساعد الذكي لم يتم ربطه بالخادم بعد.';
+let q=document.getElementById('aiQuestion').value.trim();
+if(!q){alert("اكتب سؤالك أولاً");return;}
+document.getElementById('aiAnswer').textContent="المساعد الذكي لم يتم ربطه بالخادم بعد. سيتم تفعيله عند إعداد خدمة الذكاء الاصطناعي.";
 }
 
-function sendSuggestion(){
- const name=document.getElementById('studentName').value.trim();
- const suggestion=document.getElementById('suggestion').value.trim();
- const message=document.getElementById('suggestMessage');
-
- if(!suggestion){
-  message.textContent='اكتب اقتراحك أولًا.';
-  return;
- }
-
- const suggestions=JSON.parse(localStorage.getItem('joo_suggestions')||'[]');
- suggestions.push({name:name,suggestion:suggestion,date:new Date().toLocaleString('ar-EG')});
- localStorage.setItem('joo_suggestions',JSON.stringify(suggestions));
-
- message.textContent='تم حفظ الاقتراح على هذا الجهاز فقط. شكرًا لمساعدتنا في التطوير!';
- document.getElementById('suggestion').value='';
+function saveSuggestion(){
+let name=document.getElementById('suggestName').value.trim()||"طالب";
+let suggestion=document.getElementById('suggestText').value.trim();
+if(!suggestion){alert("اكتب اقتراحك أولاً");return;}
+let list=JSON.parse(localStorage.getItem('jooSuggestions')||"[]");
+list.push({name,suggestion,date:new Date().toLocaleString('ar-EG')});
+localStorage.setItem('jooSuggestions',JSON.stringify(list));
+document.getElementById('suggestMessage').textContent="تم حفظ اقتراحك على هذا الجهاز. شكراً لك!";
+document.getElementById('suggestText').value="";
 }
 </script>
-
 </body>
 </html>
